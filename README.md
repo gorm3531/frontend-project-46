@@ -23,6 +23,7 @@ cd frontend-project-46
 ## Использование
 
 "https://asciinema.org/a/r7bHjF7AdIG7BCfp"
+"https://asciinema.org/a/cniekFhYhTd8asAt"
 
 ---
 

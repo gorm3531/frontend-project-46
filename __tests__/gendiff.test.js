@@ -9,11 +9,11 @@ const readFixture = (filename) => fs
   .replace(/\r\n/g, '\n')
   .trim();
 
-
-test('flat json diff', () => {
-  const filepath1 = getFixturePath('file1.json');
-  const filepath2 = getFixturePath('file2.json');
+test.each(['json', 'yml'])('flat %s diff', (extension) => {
+  const filepath1 = getFixturePath(`file1.${extension}`);
+  const filepath2 = getFixturePath(`file2.${extension}`);
   const expected = readFixture('expected_flat.txt');
 
   expect(genDiff(filepath1, filepath2)).toEqual(expected);
 });
+

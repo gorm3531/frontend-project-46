@@ -1,3 +1,18 @@
-const genDiff = (filepath1, filepath2, formatName = 'stylish') => '';
+import fs from 'node:fs';
+import path from 'node:path';
+import parse from './src/parsers.js';
+
+const getFullPath = (filepath) => path.resolve(process.cwd(), filepath);
+const getFormat = (filepath) => path.extname(filepath).slice(1);
+const readFile = (filepath) => fs.readFileSync(getFullPath(filepath), 'utf-8');
+
+const genDiff = (filepath1, filepath2, formatName = 'stylish') => {
+  const data1 = parse(readFile(filepath1), getFormat(filepath1));
+  const data2 = parse(readFile(filepath2), getFormat(filepath2));
+
+  console.log(data1, data2, formatName);
+  return '';
+};
 
 export default genDiff;
+

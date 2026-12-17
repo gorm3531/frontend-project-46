@@ -15,6 +15,16 @@ test.each(['json', 'yml'])('stylish %s diff', (extension) => {
   const expected = readFixture('expected_stylish.txt');
 
   expect(genDiff(filepath1, filepath2)).toEqual(expected);
+  expect(genDiff(filepath1, filepath2, 'stylish')).toEqual(expected);
 });
+
+test.each(['json', 'yml'])('plain %s diff', (extension) => {
+  const filepath1 = getFixturePath(`file1.${extension}`);
+  const filepath2 = getFixturePath(`file2.${extension}`);
+  const expected = readFixture('expected_plain.txt');
+
+  expect(genDiff(filepath1, filepath2, 'plain')).toEqual(expected);
+});
+
 
 

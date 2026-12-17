@@ -24,6 +24,7 @@ cd frontend-project-46
 
 "https://asciinema.org/a/r7bHjF7AdIG7BCfp"
 "https://asciinema.org/a/cniekFhYhTd8asAt"
+"https://asciinema.org/a/huhNYpiS6c7WfgtL"
 
 ---
 
